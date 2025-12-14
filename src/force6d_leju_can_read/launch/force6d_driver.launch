@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- 六维力传感器驱动节点 -->
+  
+  <!-- 参数配置 -->
+  <arg name="right_hand_can_interface" default="can0" doc="右手CAN接口名称"/>
+  <arg name="left_hand_can_interface" default="can1" doc="左手CAN接口名称"/>
+  <arg name="right_hand_topic" default="/force6d_right_hand_force_torque" doc="右手话题名称"/>
+  <arg name="left_hand_topic" default="/force6d_left_hand_force_torque" doc="左手话题名称"/>
+  <arg name="right_hand_frame_id" default="force6d_right_hand" doc="右手坐标系名称"/>
+  <arg name="left_hand_frame_id" default="force6d_left_hand" doc="左手坐标系名称"/>
+  <arg name="publish_rate" default="30.0" doc="发布频率(Hz)"/>
+
+  <!-- 启动节点 -->
+  <node name="force6d_node" pkg="force6d_leju_can_read" type="node" output="screen">
+    <param name="right_hand_can_interface" value="$(arg right_hand_can_interface)"/>
+    <param name="left_hand_can_interface" value="$(arg left_hand_can_interface)"/>
+    <param name="right_hand_topic" value="$(arg right_hand_topic)"/>
+    <param name="left_hand_topic" value="$(arg left_hand_topic)"/>
+    <param name="right_hand_frame_id" value="$(arg right_hand_frame_id)"/>
+    <param name="left_hand_frame_id" value="$(arg left_hand_frame_id)"/>
+    <param name="publish_rate" value="$(arg publish_rate)"/>
+  </node>
+
+</launch>
+
